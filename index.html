@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج حساب تكاليف البناء - ليرة سورية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> برنامج حساب تكاليف البناء - سوريا</h1>
+            <p class="subtitle">أدخل القياسات والأسعار بالليرة السورية للحصول على التكلفة الشاملة</p>
+        </header>
+
+        <main>
+            <!-- محول العملات -->
+            <section class="currency-section">
+                <div class="currency-converter">
+                    <h3><i class="fas fa-exchange-alt"></i> محول العملات</h3>
+                    <div class="currency-inputs">
+                        <div class="input-group">
+                            <label for="exchangeRate">سعر صرف الدولار (ليرة/دولار)</label>
+                            <input type="number" id="exchangeRate" min="1000" step="100" value="14000" required>
+                            <small>أدخل سعر صرف الدولار مقابل الليرة السورية</small>
+                        </div>
+                        <div class="currency-display">
+                            <div class="display-item">
+                                <span>1 دولار = </span>
+                                <span id="sypValue">14,000 ليرة</span>
+                            </div>
+                            <div class="display-item">
+                                <span>1 ليرة = </span>
+                                <span id="usdValue">0.000071 دولار</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <form id="buildingForm">
+                <!-- قسم البيتون -->
+                <section class="input-section">
+                    <h2><i class="fas fa-cube"></i> قسم البيتون</h2>
+                    
+                    <div class="two-column">
+                        <div class="column">
+                            <h3>الأبعاد</h3>
+                            <div class="input-group">
+                                <label for="roofArea">مساحة السقف (م²)</label>
+                                <input type="number" id="roofArea" min="0" step="0.1" value="100" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="roofThickness">سماكة السقف (م)</label>
+                                <input type="number" id="roofThickness" min="0.1" step="0.01" value="0.2" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="columnsCount">عدد الأعمدة</label>
+                                <input type="number" id="columnsCount" min="0" value="12" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="columnLength">طول العمود (م)</label>
+                                <input type="number" id="columnLength" min="0.1" step="0.1" value="0.4" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="columnWidth">عرض العمود (م)</label>
+                                <input type="number" id="columnWidth" min="0.1" step="0.1" value="0.4" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="columnHeight">ارتفاع العمود (م)</label>
+                                <input type="number" id="columnHeight" min="0.1" step="0.1" value="3" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="beamLength">طول الكمرات السفلية (م)</label>
+                                <input type="number" id="beamLength" min="0" step="0.1" value="40" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="beamWidth">عرض الكمرة (م)</label>
+                                <input type="number" id="beamWidth" min="0.1" step="0.1" value="0.3" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="beamHeight">ارتفاع الكمرة (م)</label>
+                                <input type="number" id="beamHeight" min="0.1" step="0.1" value="0.5" required>
+                            </div>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>أسعار مواد البيتون (ليرة سورية)</h3>
+                            <div class="input-group">
+                                <label for="cementPrice">سعر كيس الأسمنت (ليرة)</label>
+                                <input type="number" id="cementPrice" min="0" step="1000" value="85000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="sandConcretePrice">سعر متر رمل البيتون (ليرة)</label>
+                                <input type="number" id="sandConcretePrice" min="0" step="1000" value="350000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="gravelPrice">سعر متر الحصى (ليرة)</label>
+                                <input type="number" id="gravelPrice" min="0" step="1000" value="450000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="steelPrice">سعر طن الحديد (ليرة)</label>
+                                <input type="number" id="steelPrice" min="0" step="10000" value="12500000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="concreteLaborPrice">أجرة البيتون للمتر المكعب (ليرة)</label>
+                                <input type="number" id="concreteLaborPrice" min="0" step="1000" value="1200000" required>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- قسم الجدران -->
+                <section class="input-section">
+                    <h2><i class="fas fa-border-style"></i> قسم الجدران</h2>
+                    
+                    <div class="two-column">
+                        <div class="column">
+                            <h3>الأبعاد</h3>
+                            <div class="input-group">
+                                <label for="wallsLength">طول الجدران (م)</label>
+                                <input type="number" id="wallsLength" min="0" step="0.1" value="50" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="wallsHeight">ارتفاع الجدران (م)</label>
+                                <input type="number" id="wallsHeight" min="0" step="0.1" value="3" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="brickType">نوع الطوب</label>
+                                <select id="brickType">
+                                    
+                                    <option value="12">طوب إسمنتي (15 سم)</option>
+                                   
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="column">
+                            <h3>أسعار مواد الجدران (ليرة سورية)</h3>
+                            <div class="input-group">
+                                <label for="brickPrice">سعر الطوبة الواحدة (ليرة)</label>
+                                <input type="number" id="brickPrice" min="0" step="100" value="650" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="sandBuildingPrice">سعر متر رمل البناء (ليرة)</label>
+                                <input type="number" id="sandBuildingPrice" min="0" step="1000" value="300000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="brickLaborPrice">أجرة بناء الطوب للمتر المربع (ليرة)</label>
+                                <input type="number" id="brickLaborPrice" min="0" step="1000" value="350000" required>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- قسم الماء -->
+                <section class="input-section">
+                    <h2><i class="fas fa-tint"></i> قسم الماء</h2>
+                    
+                    <div class="two-column">
+                        <div class="column">
+                            <div class="input-group">
+                                <label for="waterBarrelPrice">سعر برميل الماء (ليرة)</label>
+                                <input type="number" id="waterBarrelPrice" min="0" step="1000" value="15000" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="barrelCapacity">سعة البرميل (لتر)</label>
+                                <input type="number" id="barrelCapacity" min="0" step="50" value="200" required>
+                            </div>
+                        </div>
+                        
+                        <div class="column">
+                            <div class="input-group">
+                                <label for="waterForConcrete">ماء صب البيتون (لتر/م³)</label>
+                                <input type="number" id="waterForConcrete" min="0" step="10" value="180" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="waterForMortar">ماء مونة البناء (لتر/م³)</label>
+                                <input type="number" id="waterForMortar" min="0" step="10" value="220" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="waterForCuring">ماء سقي البيتون (لتر/م²/يوم)</label>
+                                <input type="number" id="waterForCuring" min="0" step="1" value="5" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="curingDays">عدد أيام السقي</label>
+                                <input type="number" id="curingDays" min="0" step="1" value="7" required>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="button-group">
+                    <button type="submit" class="btn calculate-btn">
+                        <i class="fas fa-calculator"></i> حساب التكاليف
+                    </button>
+                    <button type="reset" class="btn reset-btn">
+                        <i class="fas fa-redo"></i> إعادة تعيين
+                    </button>
+                </div>
+            </form>
+
+            <!-- نتائج الحساب -->
+            <section class="results-section" id="resultsSection">
+                <h2><i class="fas fa-chart-bar"></i> النتائج والتكاليف</h2>
+                
+                <!-- تبديل عرض العملة -->
+                <div class="currency-toggle">
+                    <button class="currency-btn active" data-currency="syp">عرض بالليرة السورية</button>
+                    <button class="currency-btn" data-currency="usd">عرض بالدولار الأمريكي</button>
+                </div>
+                
+                <div class="results-container">
+                    <!-- الكميات المطلوبة -->
+                    <div class="results-column">
+                        <h3><i class="fas fa-boxes"></i> الكميات المطلوبة</h3>
+                        <div class="result-item">
+                            <span class="result-label">حجم البيتون (م³):</span>
+                            <span class="result-value" id="concreteVolume">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">رمل البيتون (م³):</span>
+                            <span class="result-value" id="sandConcreteNeeded">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">حصى البيتون (م³):</span>
+                            <span class="result-value" id="gravelNeeded">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أسمنت البيتون (كيس):</span>
+                            <span class="result-value" id="cementConcreteBags">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">حديد البيتون (طن):</span>
+                            <span class="result-value" id="steelNeeded">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">مساحة الجدران (م²):</span>
+                            <span class="result-value" id="wallsArea">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">رمل البناء (م³):</span>
+                            <span class="result-value" id="sandBuildingNeeded">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أسمنت البناء (كيس):</span>
+                            <span class="result-value" id="cementBuildingBags">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">عدد الطوب:</span>
+                            <span class="result-value" id="bricksCount">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">الماء المطلوب (لتر):</span>
+                            <span class="result-value" id="waterNeeded">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">براميل الماء:</span>
+                            <span class="result-value" id="waterBarrels">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- التكاليف بالليرة السورية -->
+                    <div class="results-column currency-column syp-currency">
+                        <h3><i class="fas fa-money-bill-wave"></i> التكاليف (ليرة سورية)</h3>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة أسمنت البيتون:</span>
+                            <span class="result-value" id="costCementConcreteSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة رمل البيتون:</span>
+                            <span class="result-value" id="costSandConcreteSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة حصى البيتون:</span>
+                            <span class="result-value" id="costGravelSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة حديد البيتون:</span>
+                            <span class="result-value" id="costSteelSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أجرة صب البيتون:</span>
+                            <span class="result-value" id="costConcreteLaborSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة الطوب:</span>
+                            <span class="result-value" id="costBricksSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة أسمنت البناء:</span>
+                            <span class="result-value" id="costCementBuildingSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة رمل البناء:</span>
+                            <span class="result-value" id="costSandBuildingSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أجرة بناء الجدران:</span>
+                            <span class="result-value" id="costBrickLaborSYP">0 ل.س</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة الماء:</span>
+                            <span class="result-value" id="costWaterSYP">0 ل.س</span>
+                        </div>
+                    </div>
+                    
+                    <!-- التكاليف بالدولار (مخفي افتراضياً) -->
+                    <div class="results-column currency-column usd-currency" style="display: none;">
+                        <h3><i class="fas fa-dollar-sign"></i> التكاليف (دولار أمريكي)</h3>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة أسمنت البيتون:</span>
+                            <span class="result-value" id="costCementConcreteUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة رمل البيتون:</span>
+                            <span class="result-value" id="costSandConcreteUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة حصى البيتون:</span>
+                            <span class="result-value" id="costGravelUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة حديد البيتون:</span>
+                            <span class="result-value" id="costSteelUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أجرة صب البيتون:</span>
+                            <span class="result-value" id="costConcreteLaborUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة الطوب:</span>
+                            <span class="result-value" id="costBricksUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة أسمنت البناء:</span>
+                            <span class="result-value" id="costCementBuildingUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة رمل البناء:</span>
+                            <span class="result-value" id="costSandBuildingUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">أجرة بناء الجدران:</span>
+                            <span class="result-value" id="costBrickLaborUSD">0 $</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">تكلفة الماء:</span>
+                            <span class="result-value" id="costWaterUSD">0 $</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- التكلفة الإجمالية -->
+                <div class="summary total-cost">
+                    <div class="total-summary">
+                        <div class="total-item">
+                            <span class="total-label">إجمالي تكاليف البيتون:</span>
+                            <span class="total-value">
+                                <span id="totalConcreteCostSYP">0 ل.س</span>
+                                <span id="totalConcreteCostUSD" style="display: none;">0 $</span>
+                            </span>
+                        </div>
+                        <div class="total-item">
+                            <span class="total-label">إجمالي تكاليف الجدران:</span>
+                            <span class="total-value">
+                                <span id="totalWallsCostSYP">0 ل.س</span>
+                                <span id="totalWallsCostUSD" style="display: none;">0 $</span>
+                            </span>
+                        </div>
+                        <div class="total-item grand-total">
+                            <span class="total-label">التكلفة الإجمالية للمشروع:</span>
+                            <span class="total-value">
+                                <span id="grandTotalSYP">0 ليرة سورية</span>
+                                <span id="grandTotalUSD" style="display: none;">0 $</span>
+                            </span>
+                        </div>
+                        <div class="exchange-rate-info">
+                            <small>سعر الصرف المستخدم: <span id="currentExchangeRate">14,000</span> ليرة/دولار</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>برنامج حساب تكاليف البناء - الأسعار بالليرة السورية - يتم التحويل للدولار حسب سعر الصرف</p>
+            <p class="note">ملاحظة: الأسعار تقريبية وقابلة للتغير حسب السوق السوري</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
